@@ -3,7 +3,7 @@
 {{- $title := cond .IsHome "Valjean: WordPress to Hugo, keeping every old URL" (printf "%s · Valjean" .Title) }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ .Description | default site.Params.description }}">
-{{- $pal := dict "navy" (dict "bg" "#0B1630" "accent" "#F5B83D") "purple" (dict "bg" "#1A1030" "accent" "#5EE0C1") }}
+{{- $pal := dict "navy" (dict "bg" "#1E3A75" "accent" "#F5B83D") "purple" (dict "bg" "#3D1F73" "accent" "#5EE0C1") }}
 {{- $c := index $pal (site.Params.palette | default "navy") }}
 <meta name="theme-color" content="{{ $c.bg }}">
 <meta name="color-scheme" content="dark">
