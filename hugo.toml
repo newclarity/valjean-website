@@ -5,11 +5,15 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "RSS", "section"]
 
 [params]
-  description = "Valjean converts WordPress sites to Hugo and keeps every old URL working. Reads a WXR export or a mysqldump; no MySQL server, no PHP. Open source, MIT."
+  description = "Valjean converts WordPress sites to Hugo and keeps every old URL working. Reads a WXR export or a mysqldump; no MySQL server, no PHP. Free to use under FSL-1.1-MIT."
   legalName = "NewClarity Consulting LLC"
   email = "info@newclarity.net"
   goVersion = "1.27"
   version = "v0.1.0"
+
+  # Color palette: "navy" or "purple" (see the [data-palette] blocks in
+  # assets/css/site.css).
+  palette = "navy"
 
   # Cloudflare Web Analytics site token. Leave empty to load no beacon.
   cfAnalyticsToken = ""
@@ -29,6 +33,7 @@ disableKinds = ["taxonomy", "term", "RSS", "section"]
     repo = "https://github.com/newclarity/valjean"
     issues = "https://github.com/newclarity/valjean/issues"
     release = "https://github.com/newclarity/valjean/releases/tag/v0.1.0"
+    license = "https://github.com/newclarity/valjean#license"
     readme = "https://github.com/newclarity/valjean#readme"
     newclarity = "https://newclarity.net/"
     privacy = "https://newclarity.net/privacy/"

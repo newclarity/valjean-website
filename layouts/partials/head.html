@@ -3,9 +3,13 @@
 {{- $title := cond .IsHome "Valjean: WordPress to Hugo, keeping every old URL" (printf "%s · Valjean" .Title) }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ .Description | default site.Params.description }}">
-<meta name="theme-color" content="#F7F4EE">
+{{- $pal := dict "navy" (dict "bg" "#0B1630" "accent" "#F5B83D") "purple" (dict "bg" "#1A1030" "accent" "#5EE0C1") }}
+{{- $c := index $pal (site.Params.palette | default "navy") }}
+<meta name="theme-color" content="{{ $c.bg }}">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="{{ .Permalink }}">
-<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+{{- $icon := resources.Get "favicon.svg" | resources.ExecuteAsTemplate "favicon.svg" $c }}
+<link rel="icon" href="{{ $icon.RelPermalink }}" type="image/svg+xml">
 <link rel="preload" href="{{ "fonts/plex-sans-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Valjean">
