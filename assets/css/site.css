@@ -9,22 +9,22 @@
 }
 /* Palettes: pick one with params.palette in hugo.toml. */
 [data-palette=navy]{
-  --bg:#1E3A75; --alt:#19336A; --surface:#27498A; --line:#3D61A6;
-  --text:#FFFFFF; --body:#DCE6F7; --muted:#B3C3E0;
-  --accent:#F5B83D; --accent-hover:#FFCB66; --accent-soft:rgba(245,184,61,.12); --on-accent:#14284F;
-  --code-bg:#30559C;
-  --ok:#6FD39B; --error:#FF8A80;
-  --term:#0F2147; --term-bar:#18305F; --term-dot:#3D61A6; --term-text:#E8EEF8; --term-dim:#8FA3C8; --term-accent:#F5B83D;
-  --copy:#22407D; --copy-hover:#3D61A6;
+  --bg:#0F2A8A; --alt:#0C2478; --surface:#173599; --line:#3150C2;
+  --text:#FFFFFF; --body:#DDE5FF; --muted:#AFC0F5;
+  --accent:#FFC23D; --accent-hover:#FFD470; --accent-soft:rgba(255,194,61,.14); --on-accent:#0A1F66;
+  --code-bg:#2442B0;
+  --ok:#7DF0A8; --error:#FF9C94;
+  --term:#081A5A; --term-bar:#0F2575; --term-dot:#3150C2; --term-text:#EEF2FF; --term-dim:#8EA2E0; --term-accent:#FFC23D;
+  --copy:#1A3596; --copy-hover:#3150C2;
 }
 [data-palette=purple]{
-  --bg:#3D1F73; --alt:#361B68; --surface:#4A2B88; --line:#6744A8;
-  --text:#FFFFFF; --body:#E8DFF8; --muted:#C6B6E2;
-  --accent:#5EE0C1; --accent-hover:#8DEBD5; --accent-soft:rgba(94,224,193,.12); --on-accent:#24114A;
-  --code-bg:#5A3A9C;
-  --ok:#5EE0C1; --error:#FF8FA3;
-  --term:#200F42; --term-bar:#2D1858; --term-dot:#6744A8; --term-text:#F0EAFA; --term-dim:#A594C8; --term-accent:#5EE0C1;
-  --copy:#3F2475; --copy-hover:#6744A8;
+  --bg:#3A0F87; --alt:#320C77; --surface:#461A9C; --line:#6534C4;
+  --text:#FFFFFF; --body:#EADFFF; --muted:#C9B3F5;
+  --accent:#4FF0C8; --accent-hover:#8AF5DA; --accent-soft:rgba(79,240,200,.13); --on-accent:#2A0A63;
+  --code-bg:#5527AE;
+  --ok:#4FF0C8; --error:#FFA0B4;
+  --term:#21064F; --term-bar:#2E0C6A; --term-dot:#6534C4; --term-text:#F3ECFF; --term-dim:#A68AD9; --term-accent:#4FF0C8;
+  --copy:#43179A; --copy-hover:#6534C4;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -59,7 +59,7 @@ code{font:400 .88em var(--mono);background:var(--code-bg);padding:.1em .35em;bor
 .button-ghost:hover{background:var(--accent-soft)}
 .eyebrow{font:600 .8rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.8em}
 
-.hero{padding:72px 0 64px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 70% 90% at 85% 20%,var(--accent-soft),transparent 70%)}
+.hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
 .hero-inner{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
 .lead{font-size:1.2rem;color:var(--body);max-width:34em}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin:1.6em 0 1em}
