@@ -13,7 +13,7 @@ disableKinds = ["taxonomy", "term", "RSS", "section"]
 
   # Color palette: "navy" or "purple" (see the [data-palette] blocks in
   # assets/css/site.css).
-  palette = "navy"
+  palette = "purple"
 
   # Cloudflare Web Analytics site token. Leave empty to load no beacon.
   cfAnalyticsToken = ""
