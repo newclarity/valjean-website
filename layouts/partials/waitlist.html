@@ -1,0 +1,32 @@
+{{- $p := site.Params -}}
+{{- $js := resources.Get "js/site.js" | minify | fingerprint -}}
+<form class="waitlist" id="pro-waitlist" novalidate method="post"
+  {{- with $p.loopsFormId }} action="https://app.loops.so/api/newsletter-form/{{ . }}" data-ready="true"{{ end }}
+  data-features-prop="{{ $p.loopsFeaturesProperty }}" data-notes-prop="{{ $p.loopsNotesProperty }}">
+  <fieldset>
+    <legend>Which Pro features would you use?</legend>
+    <div class="features">
+      {{- range $i, $f := hugo.Data.pro.features }}
+      <label class="feature">
+        <input type="checkbox" name="feature" value="{{ $f.id }}">
+        <span><strong>{{ $f.name }}</strong><small>{{ $f.note }}</small></span>
+      </label>
+      {{- end }}
+    </div>
+  </fieldset>
+  <label class="field" for="pro-notes">Anything else? <small>(optional)</small></label>
+  <textarea id="pro-notes" name="notes" rows="3" maxlength="1000" placeholder="Plugins your site depends on, how big it is…"></textarea>
+  <label class="field" for="pro-email">Email address</label>
+  <div class="row">
+    <input id="pro-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+    <input type="hidden" name="userGroup" value="{{ $p.loopsUserGroup }}">
+    <div class="hp" aria-hidden="true">
+      <label for="pro-website">Leave this empty</label>
+      <input id="pro-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <button class="button" type="submit">Join the waitlist</button>
+  </div>
+  <p class="form-note">We'll only email you about Valjean Pro. Unsubscribe anytime. See our <a href="{{ $p.links.privacy }}">privacy policy</a>.</p>
+  <p class="form-msg" role="status" aria-live="polite"></p>
+</form>
+<script src="{{ $js.RelPermalink }}" defer></script>

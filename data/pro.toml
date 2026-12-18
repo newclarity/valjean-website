@@ -1,0 +1,33 @@
+# Features offered on the Pro waitlist form. "id" is what Loops receives.
+[[features]]
+  id = "page-builders"
+  name = "Page builders"
+  note = "Elementor, Divi, WPBakery, Beaver Builder"
+[[features]]
+  id = "multilingual"
+  name = "Multilingual sites"
+  note = "WPML and Polylang to Hugo languages"
+[[features]]
+  id = "acf"
+  name = "ACF and complex custom fields"
+  note = "Repeaters, flexible content, serialized meta"
+[[features]]
+  id = "woocommerce"
+  name = "WooCommerce and memberships"
+  note = "Products, shops and gated content"
+[[features]]
+  id = "forms-search"
+  name = "Forms and search"
+  note = "Replacements for form plugins and site search"
+[[features]]
+  id = "redirects-plus"
+  name = "More redirect options"
+  note = "Regex rules for _redirects, .htaccess and nginx, plus a 404 script"
+[[features]]
+  id = "live-mysql"
+  name = "Read from a live MySQL server"
+  note = "No dump needed"
+[[features]]
+  id = "done-for-you"
+  name = "A migration done for me"
+  note = "We run Valjean on your site and hand you the result"

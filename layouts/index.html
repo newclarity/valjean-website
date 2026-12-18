@@ -1,0 +1,97 @@
+{{ define "main" }}
+{{- $p := site.Params }}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Open source · MIT · Written in Go</p>
+      <h1>Valjean: WordPress&nbsp;to&nbsp;Hugo</h1>
+      <p class="lead">Move a WordPress site, or several, to a fast static Hugo site. Every old URL keeps working, your content becomes clean Markdown, and you see a full report before anything is written.</p>
+      <div class="actions">
+        <a class="button" href="#quick-start">Get started</a>
+        <a class="button button-ghost" href="{{ $p.links.repo }}">View on GitHub</a>
+      </div>
+      <p class="release">Latest release: <a href="{{ $p.links.release }}">{{ $p.version }}</a></p>
+    </div>
+    <div class="terminal" aria-label="Example session">
+      <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+<pre><code><span class="c"># 1. draft a site file from an export and/or a dump</span>
+<span class="p">$</span> valjean init example.WordPress.xml example-db.sql
+
+<span class="c"># 2. plan everything and report; writes nothing</span>
+<span class="p">$</span> valjean check example.com.yaml
+
+<span class="c"># 3. write the Hugo site</span>
+<span class="p">$</span> valjean convert example.com.yaml</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="features" aria-labelledby="features-h">
+  <h2 id="features-h">Built for the parts of a migration that usually go wrong</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Old URLs keep working</h3>
+      <p>Each page keeps its WordPress URL. Old slugs, attachment pages, category and tag archives, feeds and <code>?p=123</code> shortlinks become Hugo aliases or redirects for Netlify, Cloudflare Pages, Apache or nginx.</p>
+    </article>
+    <article class="card">
+      <h3>No MySQL, no PHP</h3>
+      <p>Valjean reads a WXR export, a mysqldump or phpMyAdmin export, or both. Exports often miss posts and metadata; the dump is the whole database, and the export fills any gaps.</p>
+    </article>
+    <article class="card">
+      <h3>Clean Markdown</h3>
+      <p>Classic and Gutenberg posts convert, with captions, footnotes, embeds and code blocks from every common highlighter. Editor leftovers and double-encoded entities are cleaned up.</p>
+    </article>
+    <article class="card">
+      <h3>Check before you write</h3>
+      <p><code>valjean check</code> plans the whole conversion and reports counts, problems, missing media, renamed slugs and every old URL nothing would answer. It writes nothing.</p>
+    </article>
+    <article class="card">
+      <h3>Links and media follow</h3>
+      <p>Links to any of your domains become site-relative, and links to moved posts point at the new URL. Media comes from your old web root, or is downloaded politely from the live site.</p>
+    </article>
+    <article class="card">
+      <h3>Merge several sites</h3>
+      <p>Give <code>convert</code> several site files to combine blogs into one Hugo site. Path collisions are reported before anything is written, and per-post exceptions live in plain YAML.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section section-alt" id="quick-start" aria-labelledby="qs-h">
+  <div class="wrap">
+    <h2 id="qs-h">Quick start</h2>
+    <p class="section-lead">Valjean needs Go {{ $p.goVersion }} or later. Install it:</p>
+    {{ partial "code.html" "go install github.com/newclarity/valjean/cmd/valjean@latest" }}
+    <p class="section-lead">Then run these from the root of your Hugo site. The file names are examples; use your own.</p>
+    <ol class="steps">
+      <li>
+        <h3>Draft a site file</h3>
+        <p><code>init</code> reads your export and/or dump and writes <code>&lt;domain&gt;.yaml</code>, listing every category and tag, ready to edit.</p>
+        {{ partial "code.html" "valjean init example.WordPress.2026-12-16.xml example-db.sql" }}
+      </li>
+      <li>
+        <h3>Edit it, then check</h3>
+        <p>Rename or drop terms, set exceptions and redirects, then see exactly what will happen.</p>
+        {{ partial "code.html" "valjean check example.com.yaml" }}
+      </li>
+      <li>
+        <h3>Convert</h3>
+        <p><code>convert</code> refuses to write over pages that already exist, so it never overwrites your edits by accident.</p>
+        {{ partial "code.html" "valjean convert example.com.yaml" }}
+      </li>
+    </ol>
+    <p>Every option, the site file format and the Hugo settings the output needs are in the <a href="{{ $p.links.readme }}">README</a>. Found a bug? <a href="{{ $p.links.issues }}">Open an issue</a>.</p>
+  </div>
+</section>
+
+<section class="section wrap" id="pro" aria-labelledby="pro-h">
+  <div class="pro">
+    <div class="pro-copy">
+      <p class="eyebrow">Coming later</p>
+      <h2 id="pro-h">Valjean Pro</h2>
+      <p>Valjean handles blogs and ordinary WordPress sites. Sites built on page builders, multilingual plugins, complex custom fields or WooCommerce need more, and that's what Pro is for.</p>
+      <p>Join the waitlist and tick the features you'd use. We'll build the most-wanted first and email you when they're ready. Valjean itself stays free and open source.</p>
+    </div>
+    {{ partial "waitlist.html" . }}
+  </div>
+</section>
+{{ end }}

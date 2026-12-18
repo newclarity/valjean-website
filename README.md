@@ -1,0 +1,46 @@
+# valjean.app
+
+The website for [Valjean: WordPress to Hugo](https://github.com/newclarity/valjean): one landing page with install steps, a quick start and the Valjean Pro waitlist. Built with [Hugo](https://gohugo.io/) and a small hand-written theme (no third-party theme, no Node), deployed to GitHub Pages by GitHub Actions.
+
+## Run it locally
+
+Install Hugo **0.172.1** (the version pinned in `.github/workflows/pages.yml`), then:
+
+```sh
+hugo server
+```
+
+Open http://localhost:1313/.
+
+## Layout
+
+- `layouts/index.html` – the landing page. `layouts/partials/waitlist.html` – the Pro waitlist form. `layouts/partials/code.html` – a command block with a copy button.
+- `data/pro.toml` – the Pro features offered on the waitlist form.
+- `assets/css/site.css` – all styles. `assets/js/site.js` – copy buttons and the waitlist form.
+- `static/` – fonts (IBM Plex, OFL) and favicon.
+- `hugo.toml` – site settings, including the switches below.
+
+## Switches in `hugo.toml`
+
+| Param | What it does |
+| --- | --- |
+| `version`, `links.release` | The latest Valjean release shown on the page. Update both on each release. |
+| `loopsFormId` | Loops form ID for the Pro waitlist. Empty: the form says the waitlist isn't open yet. |
+| `loopsUserGroup` | Loops `userGroup` set on new waitlist contacts (default `valjean-pro`). |
+| `loopsFeaturesProperty` | API name of a text contact property in Loops that receives the ticked features, comma-separated. Create it in Loops first, or leave it empty to not send features. |
+| `loopsNotesProperty` | API name of a text contact property for the "Anything else?" note. Same rule. |
+| `cfAnalyticsToken` | Cloudflare Web Analytics token. Empty: no analytics script loads. |
+
+## Branches and deploy
+
+Trunk-based, no pull requests. Day-to-day work goes on `dev`, which runs no workflows. When it's ready, merge `dev` into `main` and push: every push to `main` builds the site and publishes it to GitHub Pages (README-only and `docs/` changes skip the deploy).
+
+In the repo's **Settings → Pages**, set **Source** to **GitHub Actions** and **Custom domain** to `valjean.app`, then tick **Enforce HTTPS** once the certificate is issued. At your DNS provider, point the apex `valjean.app` at GitHub Pages with `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153` (and `AAAA` records `2606:50c0:8000::153` through `2606:50c0:8003::153`), and `www` with a `CNAME` to `newclarity.github.io`.
+
+A pre-push hook in `.githooks/` builds the site before every push, so a broken template shows up locally instead of in Actions. Turn it on once per clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+`git push --no-verify` skips it once.

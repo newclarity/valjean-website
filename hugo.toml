@@ -1,0 +1,41 @@
+baseURL = "https://valjean.app/"
+locale = "en-US"
+title = "Valjean"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS", "section"]
+
+[params]
+  description = "Valjean converts WordPress sites to Hugo and keeps every old URL working. Reads a WXR export or a mysqldump; no MySQL server, no PHP. Open source, MIT."
+  legalName = "NewClarity Consulting LLC"
+  email = "info@newclarity.net"
+  goVersion = "1.27"
+  version = "v0.1.0"
+
+  # Cloudflare Web Analytics site token. Leave empty to load no beacon.
+  cfAnalyticsToken = ""
+
+  # Loops form ID for the Valjean Pro waitlist. Leave empty and the form
+  # shows but explains that signup isn't open yet.
+  loopsFormId = ""
+  # Loops userGroup set on new waitlist contacts.
+  loopsUserGroup = "valjean-pro"
+  # API names of two custom contact properties (text) in Loops: the Pro
+  # features ticked (comma-separated) and the free-text note. Create them in
+  # Loops first, or leave a name empty to not send that field.
+  loopsFeaturesProperty = "valjeanProFeatures"
+  loopsNotesProperty = "valjeanProNotes"
+
+  [params.links]
+    repo = "https://github.com/newclarity/valjean"
+    issues = "https://github.com/newclarity/valjean/issues"
+    release = "https://github.com/newclarity/valjean/releases/tag/v0.1.0"
+    readme = "https://github.com/newclarity/valjean#readme"
+    newclarity = "https://newclarity.net/"
+    privacy = "https://newclarity.net/privacy/"
+    hugo = "https://gohugo.io/"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[minify]
+  minifyOutput = true
