@@ -37,7 +37,7 @@ Trunk-based, no pull requests. Day-to-day work goes on `dev`, which runs no work
 
 In the repo's **Settings → Pages**, set **Source** to **GitHub Actions** and **Custom domain** to `valjean.app`, then tick **Enforce HTTPS** once the certificate is issued. DNS is in Route 53 and the domain's registrar points at it with Custom DNS nameservers. `just dns` (see `scripts/r53dns.sh`) creates the hosted zone if needed and points the apex `valjean.app` at GitHub Pages with `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153` (and `AAAA` records `2606:50c0:8000::153` through `2606:50c0:8003::153`), and `www` with a `CNAME` to `newclarity.github.io`.
 
-`just deploy` runs the deploy workflow by hand and follows it until it finishes.
+`just deploy` runs the deploy workflow by hand and follows it until it finishes. `just https` re-saves the custom domain so GitHub requests a certificate, waits for it (checking every minute), turns on Enforce HTTPS and deploys; `just https-wait` does the same without re-saving the domain.
 
 A pre-push hook in `.githooks/` builds the site before every push, so a broken template shows up locally instead of in Actions. Turn it on once per clone:
 
