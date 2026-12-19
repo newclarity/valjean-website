@@ -7,23 +7,19 @@ default:
 serve:
     hugo server
 
-# Store your Cloudflare API token in the macOS keychain (prompts for it). Run once.
-# The token needs Zone → DNS → Edit and Zone → Zone → Read for valjean.app.
-cf-token:
-    security add-generic-password -U -a "$USER" -s cloudflare-api-token -w
-
-# Show valjean.app's DNS records.
-dns-list:
-    scripts/cfdns.sh list
-
-# Delete valjean.app's apex A, AAAA and CNAME records and every www record.
-dns-clear:
-    scripts/cfdns.sh clear
-
-# Point valjean.app at GitHub Pages. Safe to run again: existing records are skipped.
-# The records stay DNS-only (not proxied) so GitHub can issue the HTTPS certificate.
+# Point valjean.app at GitHub Pages in Route 53: creates the hosted zone if needed,
+# UPSERTs the apex A/AAAA and www records, and prints the nameservers to set at the
+# registrar. Safe to run again. Uses your default AWS profile (or AWS_PROFILE).
 dns:
-    scripts/cfdns.sh pages
+    scripts/r53dns.sh pages
+
+# Show valjean.app's Route 53 records.
+dns-list:
+    scripts/r53dns.sh list
+
+# Ask Route 53 and the public DNS what valjean.app resolves to.
+dns-check:
+    scripts/r53dns.sh check
 
 # Build main and publish it to GitHub Pages, then follow the run until it finishes.
 deploy:
