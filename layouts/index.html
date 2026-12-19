@@ -10,7 +10,7 @@
         <a class="button" href="#quick-start">Get started</a>
         <a class="button button-ghost" href="{{ $p.links.repo }}">View on GitHub</a>
       </div>
-      <p class="release">Latest release: <a href="{{ $p.links.release }}">{{ $p.version }}</a></p>
+      <p class="release">Download the <a href="{{ $p.links.release }}">latest release</a> for macOS, Linux or Windows.</p>
     </div>
     <div class="terminal" aria-label="Example session">
       <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -59,8 +59,8 @@
 <section class="section section-alt" id="quick-start" aria-labelledby="qs-h">
   <div class="wrap">
     <h2 id="qs-h">Quick start</h2>
-    <p class="section-lead">Valjean needs Go {{ $p.goVersion }} or later. Install it:</p>
-    {{ partial "code.html" "go install github.com/newclarity/valjean/cmd/valjean@latest" }}
+    <p class="section-lead">Valjean is a single program with nothing else to install. Download the file for your system from the <a href="{{ $p.links.release }}">latest release</a>, unpack it and put <code>valjean</code> somewhere on your <code>PATH</code>.</p>
+    <p><a class="button" href="{{ $p.links.release }}">Download Valjean</a></p>
     <p class="section-lead">Then run these from the root of your Hugo site. The file names are examples; use your own.</p>
     <ol class="steps">
       <li>

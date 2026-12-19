@@ -25,7 +25,6 @@ Open http://localhost:1313/.
 | Param | What it does |
 | --- | --- |
 | `palette` | Color scheme: `navy` or `purple`. |
-| `version`, `links.release` | The latest Valjean release shown on the page. Update both on each release. |
 | `loopsFormId` | Loops form ID for the Pro waitlist. Empty: the form says the waitlist isn't open yet. |
 | `loopsUserGroup` | Loops `userGroup` set on new waitlist contacts (default `valjean-pro`). |
 | `loopsFeaturesProperty` | API name of a text contact property in Loops that receives the ticked features, comma-separated. Create it in Loops first, or leave it empty to not send features. |
