@@ -7,22 +7,23 @@ default:
 serve:
     hugo server
 
+# Store your Cloudflare API token in the macOS keychain (prompts for it). Run once.
+# The token needs Zone → DNS → Edit and Zone → Zone → Read for valjean.app.
+cf-token:
+    security add-generic-password -U -a "$USER" -s cloudflare-api-token -w
+
 # Show valjean.app's DNS records.
 dns-list:
-    cf dns records list --zone valjean.app
+    scripts/cfdns.sh list
 
-# Point valjean.app at GitHub Pages. Run once: running it again adds duplicate records.
+# Delete valjean.app's apex A, AAAA and CNAME records and every www record.
+dns-clear:
+    scripts/cfdns.sh clear
+
+# Point valjean.app at GitHub Pages. Safe to run again: existing records are skipped.
 # The records stay DNS-only (not proxied) so GitHub can issue the HTTPS certificate.
 dns:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    for ip in 185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153; do
-      cf dns records create --zone valjean.app --body "{\"type\":\"A\",\"name\":\"valjean.app\",\"content\":\"$ip\",\"proxied\":false,\"ttl\":1}"
-    done
-    for n in 0 1 2 3; do
-      cf dns records create --zone valjean.app --body "{\"type\":\"AAAA\",\"name\":\"valjean.app\",\"content\":\"2606:50c0:800$n::153\",\"proxied\":false,\"ttl\":1}"
-    done
-    cf dns records create --zone valjean.app --body '{"type":"CNAME","name":"www","content":"newclarity.github.io","proxied":false,"ttl":1}'
+    scripts/cfdns.sh pages
 
 # Build main and publish it to GitHub Pages, then follow the run until it finishes.
 deploy:

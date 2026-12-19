@@ -35,7 +35,7 @@ Open http://localhost:1313/.
 
 Trunk-based, no pull requests. Day-to-day work goes on `dev`, which runs no workflows. When it's ready, merge `dev` into `main` and push: every push to `main` builds the site and publishes it to GitHub Pages (README-only and `docs/` changes skip the deploy).
 
-In the repo's **Settings → Pages**, set **Source** to **GitHub Actions** and **Custom domain** to `valjean.app`, then tick **Enforce HTTPS** once the certificate is issued. At your DNS provider (`just dns` does this on Cloudflare with the `cf` CLI; run `just dns-list` first and remove any old A, AAAA or `www` records), point the apex `valjean.app` at GitHub Pages with `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153` (and `AAAA` records `2606:50c0:8000::153` through `2606:50c0:8003::153`), and `www` with a `CNAME` to `newclarity.github.io`.
+In the repo's **Settings → Pages**, set **Source** to **GitHub Actions** and **Custom domain** to `valjean.app`, then tick **Enforce HTTPS** once the certificate is issued. At your DNS provider (on Cloudflare: `just cf-token` once, then `just dns-list`, `just dns-clear` and `just dns`; see `scripts/cfdns.sh`), point the apex `valjean.app` at GitHub Pages with `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153` (and `AAAA` records `2606:50c0:8000::153` through `2606:50c0:8003::153`), and `www` with a `CNAME` to `newclarity.github.io`.
 
 `just deploy` runs the deploy workflow by hand and follows it until it finishes.
 
