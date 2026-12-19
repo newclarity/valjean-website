@@ -26,9 +26,10 @@ Open http://localhost:1313/.
 | --- | --- |
 | `palette` | Color scheme: `navy` or `purple`. |
 | `loopsFormId` | Loops form ID for the Pro waitlist. Empty: the form says the waitlist isn't open yet. |
+| `loopsListId` | ID of the public Loops mailing list "Valjean Pro Interest List" that signups join. Empty: no list. |
 | `loopsUserGroup` | Loops `userGroup` set on new waitlist contacts (default `valjean-pro`). |
-| `loopsFeaturesProperty` | API name of a text contact property in Loops that receives the ticked features, comma-separated. Create it in Loops first, or leave it empty to not send features. |
-| `loopsNotesProperty` | API name of a text contact property for the "Anything else?" note. Same rule. |
+| `loopsInterestsProperty` | API name of a text contact property in Loops (default `interests`) that receives the ticked features, as `valjean-pro: page-builders,acf`. Empty: not sent. |
+| `loopsNotesProperty` | API name of a text contact property (default `notes`) for the "Anything else?" note, also prefixed with `valjean-pro: `. Empty: not sent. |
 | `cfAnalyticsToken` | Cloudflare Web Analytics token. Empty: no analytics script loads. |
 
 ## Branches and deploy

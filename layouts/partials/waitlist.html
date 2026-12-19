@@ -2,7 +2,7 @@
 {{- $js := resources.Get "js/site.js" | minify | fingerprint -}}
 <form class="waitlist" id="pro-waitlist" novalidate method="post"
   {{- with $p.loopsFormId }} action="https://app.loops.so/api/newsletter-form/{{ . }}" data-ready="true"{{ end }}
-  data-features-prop="{{ $p.loopsFeaturesProperty }}" data-notes-prop="{{ $p.loopsNotesProperty }}">
+  data-interests-prop="{{ $p.loopsInterestsProperty }}" data-notes-prop="{{ $p.loopsNotesProperty }}">
   <fieldset>
     <legend>Which Pro features would you use?</legend>
     <div class="features">
@@ -20,6 +20,7 @@
   <div class="row">
     <input id="pro-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
     <input type="hidden" name="userGroup" value="{{ $p.loopsUserGroup }}">
+    <input type="hidden" name="mailingLists" value="{{ $p.loopsListId }}">
     <div class="hp" aria-hidden="true">
       <label for="pro-website">Leave this empty</label>
       <input id="pro-website" name="website" type="text" tabindex="-1" autocomplete="off">

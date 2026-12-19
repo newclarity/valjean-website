@@ -64,11 +64,13 @@
       function (c) { return c.value; });
     var parts = [
       enc('userGroup', form.querySelector('input[name="userGroup"]').value),
-      'mailingLists=',
+      enc('mailingLists', form.querySelector('input[name="mailingLists"]').value),
       enc('email', value)
     ];
-    if (form.dataset.featuresProp && picked.length) parts.push(enc(form.dataset.featuresProp, picked.join(',')));
-    if (form.dataset.notesProp && notes.value.trim()) parts.push(enc(form.dataset.notesProp, notes.value.trim()));
+    // Shared properties: the prefix says which form wrote the value.
+    var PREFIX = 'valjean-pro: ';
+    if (form.dataset.interestsProp && picked.length) parts.push(enc(form.dataset.interestsProp, PREFIX + picked.join(',')));
+    if (form.dataset.notesProp && notes.value.trim()) parts.push(enc(form.dataset.notesProp, PREFIX + notes.value.trim()));
 
     button.disabled = true;
     say('Sending…');

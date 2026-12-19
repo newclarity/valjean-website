@@ -19,13 +19,17 @@ disableKinds = ["taxonomy", "term", "RSS", "section"]
   # Loops form ID for the Valjean Pro waitlist. Leave empty and the form
   # shows but explains that signup isn't open yet.
   loopsFormId = ""
+  # ID of the public Loops mailing list "Valjean Pro Interest List". Empty:
+  # signups are added to no list.
+  loopsListId = ""
   # Loops userGroup set on new waitlist contacts.
   loopsUserGroup = "valjean-pro"
-  # API names of two custom contact properties (text) in Loops: the Pro
-  # features ticked (comma-separated) and the free-text note. Create them in
-  # Loops first, or leave a name empty to not send that field.
-  loopsFeaturesProperty = "valjeanProFeatures"
-  loopsNotesProperty = "valjeanProNotes"
+  # API names of the text contact properties in Loops that receive the
+  # ticked features and the "Anything else?" note. Both values start with
+  # "valjean-pro: " so they still make sense if another form writes the same
+  # property. Leave a name empty to not send that field.
+  loopsInterestsProperty = "interests"
+  loopsNotesProperty = "notes"
 
   [params.links]
     repo = "https://github.com/newclarity/valjean"
