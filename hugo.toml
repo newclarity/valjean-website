@@ -18,7 +18,7 @@ disableKinds = ["taxonomy", "term", "RSS", "section"]
 
   # Loops form ID for the Valjean Pro waitlist. Leave empty and the form
   # shows but explains that signup isn't open yet.
-  loopsFormId = ""
+  loopsFormId = "cmxmhjok117gc0k0u5o0vfh58"
   # ID of the public Loops mailing list "Valjean Pro Interest List". Empty:
   # signups are added to no list.
   loopsListId = "cmxv0kndcmy9a0kyo5ybg6oyu"
