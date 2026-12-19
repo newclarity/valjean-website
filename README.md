@@ -1,6 +1,6 @@
-# valjean.app
+# valjean-website
 
-The website for [Valjean: WordPress to Hugo](https://github.com/newclarity/valjean): one landing page with install steps, a quick start and the Valjean Pro waitlist. Built with [Hugo](https://gohugo.io/) and a small hand-written theme (no third-party theme, no Node), deployed to GitHub Pages by GitHub Actions.
+The source of [valjean.app](https://valjean.app), the website for [Valjean: WordPress to Hugo](https://github.com/newclarity/valjean): one landing page with install steps, a quick start and the Valjean Pro waitlist. Built with [Hugo](https://gohugo.io/) and a small hand-written theme (no third-party theme, no Node), deployed to GitHub Pages by GitHub Actions.
 
 ## Run it locally
 

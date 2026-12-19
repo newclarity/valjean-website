@@ -26,6 +26,6 @@ dns:
 
 # Build main and publish it to GitHub Pages, then follow the run until it finishes.
 deploy:
-    gh workflow run pages.yml --repo newclarity/valjean.app --ref main
+    gh workflow run pages.yml --repo newclarity/valjean-website --ref main
     sleep 5
-    gh run watch --repo newclarity/valjean.app --exit-status $(gh run list --repo newclarity/valjean.app --workflow pages.yml --limit 1 --json databaseId --jq '.[0].databaseId')
+    gh run watch --repo newclarity/valjean-website --exit-status $(gh run list --repo newclarity/valjean-website --workflow pages.yml --limit 1 --json databaseId --jq '.[0].databaseId')
