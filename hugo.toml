@@ -22,8 +22,8 @@ disableKinds = ["taxonomy", "term", "RSS", "section"]
   # ID of the public Loops mailing list "Valjean Pro Interest List". Empty:
   # signups are added to no list.
   loopsListId = "cmxv0kndcmy9a0kyo5ybg6oyu"
-  # Loops userGroup set on new waitlist contacts.
-  loopsUserGroup = "valjean-pro"
+  # Loops userGroup: the site a contact signed up on (the list records what for).
+  loopsUserGroup = "valjean.app"
   # API names of the text contact properties in Loops that receive the
   # ticked features and the "Anything else?" note. Both values start with
   # "valjean-pro: " so they still make sense if another form writes the same
