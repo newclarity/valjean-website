@@ -27,7 +27,3 @@
   id = "live-mysql"
   name = "Read from a live MySQL server"
   note = "No dump needed"
-[[features]]
-  id = "done-for-you"
-  name = "A migration done for me"
-  note = "We run Valjean on your site and hand you the result"
